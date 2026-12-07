@@ -1,0 +1,6 @@
+# Copy to local.properties (do NOT commit). Android Studio creates sdk.dir for you.
+# sdk.dir=/path/to/Android/sdk
+# Real AdMob ids for RELEASE builds only (debug always uses Google test ids):
+# ADMOB_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+# ADMOB_REWARDED_ID=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
+# ADMOB_REWARDED_INTERSTITIAL_ID=ca-app-pub-XXXXXXXXXXXXXXXX/WWWWWWWWWW

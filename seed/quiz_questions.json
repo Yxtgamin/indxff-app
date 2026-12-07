@@ -1,0 +1,145 @@
+{
+ "q1": {
+  "text": "How many players are in a Free Fire squad?",
+  "type": "MCQ",
+  "category": "Free Fire",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000000,
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "salt": "eaec42b445b5cda5",
+  "answerHashes": [
+   "8507e495065e5e4287bd7bb127d4edf9e73850cee18b4980c5aad8e5f87fec4a"
+  ]
+ },
+ "q2": {
+  "text": "7 + 5 = ?",
+  "type": "TYPED",
+  "category": "Math",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000001,
+  "salt": "9de5170be5bd6b67",
+  "answerHashes": [
+   "b976668204cf191dfbc6b5fdec3a8f40bfe1f3ddeed0b93acefc43569e345bfa"
+  ]
+ },
+ "q3": {
+  "text": "Which game does this app host tournaments for?",
+  "type": "MCQ",
+  "category": "App",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000002,
+  "options": [
+   "Free Fire",
+   "Chess",
+   "Ludo",
+   "Carrom"
+  ],
+  "salt": "e6d04e534835217f",
+  "answerHashes": [
+   "a198812d35c107132c1044b02f1e7ca8e0b407d5d8791957bc5eea5e1f256715"
+  ]
+ },
+ "q4": {
+  "text": "Random maths (the app makes a new sum for every player)",
+  "type": "MATH_AUTO",
+  "category": "Math",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000003
+ },
+ "q5": {
+  "text": "How many moderators does the app have? (EDIT THIS ANSWER)",
+  "type": "TYPED",
+  "category": "Moderators",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000004,
+  "salt": "b788a4d079203a53",
+  "answerHashes": [
+   "e4d996d8e6b5c81856e4a8e8bcb776001b27932e55807a5ea4eb88ae7bb84abc"
+  ]
+ },
+ "q6": {
+  "text": "Who is the owner of the app? (EDIT THIS ANSWER)",
+  "type": "TYPED",
+  "category": "App Owner",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000005,
+  "salt": "77522805a18f46b4",
+  "answerHashes": [
+   "83f8325c8b81cfed677271e10533f5e02035121427bc7ea3e624181cb2261b73"
+  ]
+ },
+ "q7": {
+  "text": "What is the name of this app?",
+  "type": "TYPED",
+  "category": "App",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000006,
+  "salt": "b1ac470ad26dcfb2",
+  "answerHashes": [
+   "a2a6d566a7595f4d1ccade5f7b4afb115466b8063f8615dbc087c51428106e84",
+   "fa18fa76ac1bccd0fbdd20ba0f77a91ef1d9c87e76dfc9817864007c0eb0ee99"
+  ]
+ },
+ "q8": {
+  "text": "15 - 6 = ?",
+  "type": "TYPED",
+  "category": "Math",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000007,
+  "salt": "b118b06a0b44a271",
+  "answerHashes": [
+   "7304ed7090bc9f70ae8d26b721b4034130ec749647e4f539abbf99a78fda4fac"
+  ]
+ },
+ "q9": {
+  "text": "3 x 4 = ?",
+  "type": "TYPED",
+  "category": "Math",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000008,
+  "salt": "e65e633eb85de1ce",
+  "answerHashes": [
+   "9eb5db196578d46e637cd9dabaa9e0d8424db979bbea87bc8bfa85818897694c"
+  ]
+ },
+ "q10": {
+  "text": "Which balance can be withdrawn?",
+  "type": "MCQ",
+  "category": "App",
+  "difficulty": 1,
+  "enabled": true,
+  "explanation": "",
+  "createdAt": 1733000000009,
+  "options": [
+   "Main Balance",
+   "Winning"
+  ],
+  "salt": "d4866d82102651c0",
+  "answerHashes": [
+   "f47d82f3f7f7049240b372c682dd87af83b583edc1e32fac04d68493d25b0ac2"
+  ]
+ }
+}
