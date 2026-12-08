@@ -1,5 +1,6 @@
 package com.indxff.user.ui
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -238,6 +239,7 @@ fun LanguageScreen(vm: MainViewModel) {
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun IntroScreen(vm: MainViewModel, images: List<String>) {
     val pager = rememberPagerState(pageCount = { images.size })

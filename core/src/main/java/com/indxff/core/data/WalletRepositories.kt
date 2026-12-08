@@ -145,42 +145,73 @@ class ClientTransactionWalletRepository(
         Unit
     }
 
+    // Gift codes use the SAME fields as the web app (status active|claimed|cancelled, creator_uid, claimed_by, created),
+    // so a code made in one app can be claimed in the other.
+    private fun myName(): String = FirebaseAuth.getInstance().currentUser?.displayName ?: ""
+
     override suspend fun giftCreate(amount: Double) = guarded {
         val uid = uid()
-        if (amount <= 0.0) error("Enter a valid amount.")
+        if (amount < 1.0) error("Minimum gift is ₹1.")
         val split = debit(uid, amount) ?: error("Not enough balance.")
-        val code = newCode()
+        var code: String? = null
         try {
-            db.getReference("gift_codes/$code").setValue(mapOf(
-                "amount" to amount, "fromDep" to split.fromDep, "fromWin" to split.fromWin,
-                "creator" to uid, "claimed" to false, "cancelled" to false, "createdAt" to ServerValue.TIMESTAMP,
-            )).await()
-            db.getReference("gift_idx/$uid/$code").setValue(true).await()
+            for (i in 0 until 6) {
+                if (code != null) break
+                val c = newCode()
+                val now = System.currentTimeMillis()
+                val committed = db.getReference("gift_codes/$c").txn { d ->
+                    if (d.value != null) return@txn Transaction.abort()   // code exists, try another
+                    d.value = mapOf(
+                        "code" to c, "amount" to amount, "fromDep" to split.fromDep, "fromWin" to split.fromWin,
+                        "creator_uid" to uid, "creator_name" to myName(), "status" to "active", "created" to now,
+                    )
+                    Transaction.success(d)
+                }
+                if (committed != null) code = c
+            }
+            if (code == null) error("Could not create a code. Please try again.")
+            runCatching { db.getReference("gift_idx/$uid/$code").setValue(mapOf("amount" to amount, "created" to System.currentTimeMillis())).await() }
         } catch (e: Exception) {
             credit(uid, "deposit", split.fromDep)
             credit(uid, "winning", split.fromWin)
             throw e
         }
-        record(uid, "Gift Sent", code, amount)
-        code
+        record(uid, "Gift Sent", "Gift Code", amount, status = "Completed", extra = mapOf("trxId" to code))
+        code!!
     }
 
     override suspend fun giftClaim(code: String) = guarded {
         val uid = uid()
         val clean = code.trim().uppercase()
         val snap = db.getReference("gift_codes/$clean").txn { d ->
-            if (d.value == null) return@txn Transaction.success(d)
-            if (d.child("claimed").value == true || d.child("cancelled").value == true) return@txn Transaction.abort()
-            if (d.child("creator").value == uid) return@txn Transaction.abort()
-            d.child("claimed").value = true
-            d.child("claimedBy").value = uid
-            d.child("claimedAt").value = ServerValue.TIMESTAMP
+            if (d.value == null) return@txn Transaction.success(d)   // wait for the real data from the server
+            if (d.child("status").value != "active") return@txn Transaction.abort()
+            if (d.child("creator_uid").value == uid) return@txn Transaction.abort()
+            d.child("status").value = "claimed"
+            d.child("claimed_by").value = uid
+            d.child("claimed_name").value = myName()
+            d.child("claimed_at").value = System.currentTimeMillis()
             Transaction.success(d)
         }
-        if (snap == null || !snap.exists()) error("This code is invalid, already used, cancelled, or your own.")
+        if (snap == null || snap.child("claimed_by").value != uid || snap.child("status").value != "claimed")
+            error("This code is invalid, already used, cancelled, or your own.")
         val amount = (snap.child("amount").value as? Number)?.toDouble() ?: 0.0
-        credit(uid, "deposit", amount)
-        record(uid, "Gift Received", clean, amount)
+        try {
+            credit(uid, "deposit", amount)
+        } catch (e: Exception) {
+            // could not add the money: give the code back so it is not lost (same as the web)
+            runCatching {
+                db.getReference("gift_codes/$clean").txn { d ->
+                    if (d.child("claimed_by").value == uid && d.child("status").value == "claimed") {
+                        d.child("status").value = "active"; d.child("claimed_by").value = null
+                        d.child("claimed_name").value = null; d.child("claimed_at").value = null
+                        Transaction.success(d)
+                    } else Transaction.abort()
+                }
+            }
+            throw e
+        }
+        record(uid, "Gift Received", "Gift Code", amount, status = "Completed", extra = mapOf("trxId" to clean))
         amount
     }
 
@@ -189,17 +220,17 @@ class ClientTransactionWalletRepository(
         val clean = code.trim().uppercase()
         val snap = db.getReference("gift_codes/$clean").txn { d ->
             if (d.value == null) return@txn Transaction.success(d)
-            if (d.child("creator").value != uid) return@txn Transaction.abort()
-            if (d.child("claimed").value == true || d.child("cancelled").value == true) return@txn Transaction.abort()
-            d.child("cancelled").value = true
+            if (d.child("status").value != "active" || d.child("creator_uid").value != uid) return@txn Transaction.abort()
+            d.child("status").value = "cancelled"
+            d.child("cancelled_at").value = System.currentTimeMillis()
             Transaction.success(d)
         }
-        if (snap == null || !snap.exists()) error("This code cannot be cancelled.")
+        if (snap == null || snap.child("status").value != "cancelled") error("This code was already used or cancelled.")
         val fd = (snap.child("fromDep").value as? Number)?.toDouble() ?: 0.0
         val fw = (snap.child("fromWin").value as? Number)?.toDouble() ?: 0.0
         credit(uid, "deposit", fd)
         credit(uid, "winning", fw)
-        record(uid, "Gift Refund", clean, fd + fw)
+        record(uid, "Gift Refund", "Gift Code", fd + fw, status = "Completed", extra = mapOf("trxId" to clean))
         Unit
     }
 

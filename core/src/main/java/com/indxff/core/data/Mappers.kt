@@ -67,11 +67,16 @@ object Mappers {
         amount = s.num("amount"), status = s.str("status"), date = s.str("date"),
     )
 
-    fun gift(s: DataSnapshot) = GiftCode(
-        code = s.key ?: "", amount = s.num("amount"), fromDep = s.num("fromDep"), fromWin = s.num("fromWin"),
-        creator = s.str("creator"), claimedBy = s.str("claimedBy"),
-        claimed = s.flag("claimed"), cancelled = s.flag("cancelled"), createdAt = s.num("createdAt").toLong(),
-    )
+    /** Web format (status, creator_uid, claimed_by, created); the old Android test format (claimed/cancelled flags) is still read. */
+    fun gift(s: DataSnapshot): GiftCode {
+        val status = s.str("status")
+        return GiftCode(
+            code = s.key ?: "", amount = s.num("amount"), fromDep = s.num("fromDep"), fromWin = s.num("fromWin"),
+            creator = s.str("creator_uid", "creator"), claimedBy = s.str("claimed_by", "claimedBy"),
+            claimed = status == "claimed" || s.flag("claimed"), cancelled = status == "cancelled" || s.flag("cancelled"),
+            createdAt = s.num("created", "createdAt").toLong(),
+        )
+    }
 
     fun settings(s: DataSnapshot, intro: DataSnapshot, feat: DataSnapshot): AppSettings {
         val m = s.child("maintenance")

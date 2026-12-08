@@ -33,6 +33,9 @@ class AdminViewModel(app: Application) : AndroidViewModel(app) {
     val matches = TournamentRepo.matches().stateIn(viewModelScope, lazily, emptyList())
     val categories = TournamentRepo.categories().stateIn(viewModelScope, lazily, emptyList())
     val banners = TournamentRepo.banners().stateIn(viewModelScope, lazily, emptyList())
+    val settings = ExtrasRepo.settings().stateIn(viewModelScope, lazily, SettingsData())
+    val notices = ExtrasRepo.notices().stateIn(viewModelScope, lazily, emptyList())
+    val adminLog = ExtrasRepo.adminLog().stateIn(viewModelScope, lazily, emptyList())
 
     // ---- brute-force protection: 5 wrong tries lock the button for 30 seconds (kept across app restarts) ----
     private val prefs = app.getSharedPreferences("admin_login", android.content.Context.MODE_PRIVATE)

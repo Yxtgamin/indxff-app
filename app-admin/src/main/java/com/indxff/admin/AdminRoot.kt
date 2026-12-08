@@ -27,9 +27,9 @@ private val SECTIONS = listOf(
     Section("dashboard", "Dashboard", true), Section("users", "Users", true), Section("withdraws", "Withdraws", true),
     Section("daily", "Daily Tasks Manager", true), Section("admob", "AdMob IDs", true), Section("config", "Remote Config & Content", true),
     Section("tournaments", "Tournaments", true), Section("banners", "Banners", true), Section("offers", "Offers", false),
-    Section("promotions", "Promotions", false), Section("notifications", "Notifications", false), Section("stores", "Theme / Font / Group stores", false),
-    Section("rules", "Rules pages & App intro", false), Section("settings", "Settings", false), Section("backup", "Backup & restore", false),
-    Section("activity", "Activity log", false), Section("gifts", "Gift codes", false),
+    Section("promotions", "Promotions", false), Section("notifications", "Notifications", true), Section("stores", "Theme / Font / Group stores", false),
+    Section("rules", "App intro", true), Section("settings", "Settings", true), Section("backup", "Backup & restore", false),
+    Section("activity", "Activity log", true), Section("gifts", "Gift codes", true),
     Section("password", "Change password", true),
 )
 
@@ -93,6 +93,11 @@ private fun AdminScaffold(vm: AdminViewModel) {
                 composable("password") { ChangePasswordScreen(vm) }
                 composable("tournaments") { TournamentsScreen(vm) }
                 composable("banners") { BannersTab(vm) }
+                composable("notifications") { NoticesScreen(vm) }
+                composable("settings") { SettingsScreen(vm) }
+                composable("rules") { IntroEditorScreen() }
+                composable("activity") { ActivityScreen(vm) }
+                composable("gifts") { GiftCodesScreen() }
                 SECTIONS.filter { !it.ready }.forEach { sec ->
                     composable(sec.route) {
                         CenterBox { Text("${sec.label}\n\nComing in the next admin step.", textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant) }
