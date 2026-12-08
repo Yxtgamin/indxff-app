@@ -23,7 +23,7 @@ import java.util.Locale
 
 /**
  * Remote Config and Content Editor (replaces the old web "Code Editor").
- * A native app cannot download new code, so the admin edits app_config/* (feature flags, values) and content pages here.
+ * A native app cannot download new code, so the admin edits app_config (feature flags, values) and content pages here.
  * Every publish keeps the old version (last 20), can be rolled back, and is written to admin_log.
  */
 @Composable
