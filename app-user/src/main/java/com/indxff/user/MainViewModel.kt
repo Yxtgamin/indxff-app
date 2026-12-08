@@ -157,5 +157,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         refresh.value += 1
         done(ok)
     }
+    /** photo: null removes the photo; only used when changePhoto = true. done(null) = saved. */
+    fun saveProfile(name: String, phone: String, photo: String?, changePhoto: Boolean, done: (String?) -> Unit) {
+        val uid = auth.value.uid ?: return done("Please login again.")
+        val old = profile.value?.phone ?: ""
+        viewModelScope.launch {
+            done(Repos.users.saveProfile(uid, name, phone, photo, changePhoto, old).exceptionOrNull()?.message)
+        }
+    }
     fun signOut() = Repos.auth.signOut()
 }

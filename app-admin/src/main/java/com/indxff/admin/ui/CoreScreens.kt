@@ -28,23 +28,63 @@ fun money(v: Double) = "₹" + if (v % 1.0 == 0.0) v.toLong().toString() else "%
 
 @Composable
 fun AdminLoginScreen(vm: AdminViewModel, deniedNote: Boolean) {
-    var email by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    val lockUntil by vm.lockUntil.collectAsStateWithLifecycle()
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(lockUntil) {
+        while (System.currentTimeMillis() < lockUntil) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(500) }
+        now = System.currentTimeMillis()
+    }
+    val secondsLeft = ((lockUntil - now) / 1000).coerceAtLeast(0).toInt() + if (lockUntil > now) 1 else 0
+    val locked = lockUntil > now
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Text("INDxFF Admin", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
         Text("Owner login", color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (deniedNote) Text("This account is not an owner account.", color = MaterialTheme.colorScheme.error)
-        OutlinedTextField(email, { email = it }, label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
         OutlinedTextField(pass, { pass = it }, label = { Text("Password") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             visualTransformation = PasswordVisualTransformation())
         ErrorText(error)
-        PrimaryButton("Login", busy = busy) {
+        if (locked) Text("Too many wrong tries. Try again in $secondsLeft s. / $secondsLeft সেকেন্ড অপেক্ষা করুন।", color = MaterialTheme.colorScheme.error)
+        PrimaryButton("Login", busy = busy, enabled = !locked && pass.isNotEmpty()) {
             busy = true; error = null
-            vm.login(email, pass) { e -> busy = false; error = e }
+            vm.login(pass) { e -> busy = false; error = e }
+        }
+    }
+}
+
+@Composable
+fun ChangePasswordScreen(vm: AdminViewModel) {
+    var old by remember { mutableStateOf("") }
+    var new1 by remember { mutableStateOf("") }
+    var new2 by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var ok by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SectionTitle("Change password")
+        Text("Change the first password after your first login. Use at least 8 characters.\nপ্রথমবার লগইনের পর পাসওয়ার্ড বদলান। কমপক্ষে ৮ অক্ষর দিন।", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val pw = PasswordVisualTransformation()
+        OutlinedTextField(old, { old = it }, label = { Text("Old password") }, singleLine = true, visualTransformation = pw, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(new1, { new1 = it }, label = { Text("New password") }, singleLine = true, visualTransformation = pw, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(new2, { new2 = it }, label = { Text("New password again") }, singleLine = true, visualTransformation = pw, modifier = Modifier.fillMaxWidth())
+        ErrorText(error)
+        if (ok) Text("Password changed. / পাসওয়ার্ড বদলে গেছে।", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        PrimaryButton("Change password", busy = busy) {
+            error = null; ok = false
+            when {
+                old.isEmpty() -> error = "Enter the old password."
+                new1.length < 8 -> error = "New password must be at least 8 characters."
+                new1 != new2 -> error = "The two new passwords are not the same."
+                new1 == old -> error = "New password must be different from the old one."
+                else -> {
+                    busy = true
+                    vm.changePassword(old, new1) { e -> busy = false; if (e == null) { ok = true; old = ""; new1 = ""; new2 = "" } else error = e }
+                }
+            }
         }
     }
 }

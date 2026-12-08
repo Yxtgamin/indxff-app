@@ -14,6 +14,8 @@ android {
         targetSdk = 34
         versionCode = (project.property("appVersionCode") as String).toInt()
         versionName = project.property("appVersionName") as String
+        val adminEmail = (project.findProperty("ADMIN_LOGIN_EMAIL") as String?)?.trim().takeUnless { it.isNullOrEmpty() } ?: "admin@indxff.app"
+        buildConfigField("String", "ADMIN_LOGIN_EMAIL", "\"$adminEmail\"")
     }
 
     buildTypes {
@@ -23,7 +25,10 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     composeOptions { kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get() }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

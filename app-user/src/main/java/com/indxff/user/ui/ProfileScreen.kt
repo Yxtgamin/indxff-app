@@ -30,6 +30,7 @@ import com.indxff.user.MainViewModel
 @Composable
 fun ProfileScreen(vm: MainViewModel, nav: NavController) {
     val profile by vm.profile.collectAsStateWithLifecycle()
+    val auth by vm.auth.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val dark by vm.dark.collectAsStateWithLifecycle()
     var langDialog by remember { mutableStateOf(false) }
@@ -37,13 +38,16 @@ fun ProfileScreen(vm: MainViewModel, nav: NavController) {
     val uri = LocalUriHandler.current
     val ctx = LocalContext.current
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        IndCard(Modifier.fillMaxWidth()) {
+        IndCard(Modifier.fillMaxWidth().clickable { nav.navigate("edit_profile") }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Avatar(profile?.photo ?: "", 64)
-                Column(Modifier.padding(start = 14.dp)) {
-                    Text(profile?.name ?: "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
-                    Text(profile?.email ?: "", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                    Text(profile?.name?.ifEmpty { null } ?: auth.email.substringBefore("@"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
+                    Text((profile?.email ?: "").ifEmpty { auth.email }, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    if (!profile?.phone.isNullOrEmpty()) Text(profile?.phone ?: "", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    Text("Edit profile", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                 }
+                Icon(Icons.Filled.Edit, null, tint = MaterialTheme.colorScheme.primary)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

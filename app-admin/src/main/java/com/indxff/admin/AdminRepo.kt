@@ -65,11 +65,24 @@ object AdminRepo {
     private fun dateText() = SimpleDateFormat("d/M/yyyy, h:mm:ss a", Locale.US).format(Date())
 
     // ------------------------------------------------------------ session
-    /** Only users with role "owner" may use the admin app (the web admin used a PIN). */
-    suspend fun login(email: String, pass: String): Result<Unit> = runCatching {
-        val u = auth.signInWithEmailAndPassword(email.trim(), pass).await().user ?: error("Login failed")
+    /**
+     * Password-only login: the owner e-mail is fixed (BuildConfig.ADMIN_LOGIN_EMAIL), the person types only the password.
+     * After sign-in the role must be "owner", otherwise we sign out again. No password is ever stored in the database.
+     */
+    suspend fun login(pass: String): Result<Unit> = runCatching {
+        val u = auth.signInWithEmailAndPassword(BuildConfig.ADMIN_LOGIN_EMAIL, pass).await().user ?: error("Login failed")
         val role = db.getReference("users/${u.uid}/role").get().await().value
         if (role != "owner") { auth.signOut(); error("This account is not an owner account.") }
+    }
+
+    /** Re-authenticates with the old password, then sets the new one. */
+    suspend fun changePassword(oldPass: String, newPass: String): Result<Unit> = runCatching {
+        val u = auth.currentUser ?: error("Please login again.")
+        val mail = u.email ?: BuildConfig.ADMIN_LOGIN_EMAIL
+        u.reauthenticate(com.google.firebase.auth.EmailAuthProvider.getCredential(mail, oldPass)).await()
+        u.updatePassword(newPass).await()
+        log("change_password")
+        Unit
     }
 
     fun roleFlow(uid: String): Flow<String> = db.getReference("users/$uid/role").snapshots().map { it.value?.toString() ?: "" }

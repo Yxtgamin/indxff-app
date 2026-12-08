@@ -18,11 +18,19 @@ internal fun DataSnapshot.num(vararg keys: String): Double {
     return 0.0
 }
 
+/** Rules are stored as a list (web admin) or as one string: return them as one text. */
+internal fun DataSnapshot.rulesText(key: String = "rules"): String {
+    val c = child(key)
+    val v = c.value ?: return ""
+    if (v is String) return v
+    return c.children.mapNotNull { it.value?.toString() }.joinToString("\n\n")
+}
+
 internal fun DataSnapshot.flag(key: String): Boolean = child(key).value == true
 
 object Mappers {
     fun user(s: DataSnapshot) = UserProfile(
-        uid = s.key ?: "", name = s.str("username", "name"), email = s.str("email"), phone = s.str("phone"),
+        uid = s.key ?: "", name = s.str("username", "name", "displayName", "userName"), email = s.str("email"), phone = s.str("phone"),
         photo = s.str("profile_pic", "photo", "avatar"), deposit = s.num("deposit"), winning = s.num("winning"),
         role = s.str("role").ifEmpty { "user" }, banned = s.flag("banned"), bannedUntil = s.child("ban").num("until").toLong(),
         banReason = s.child("ban").str("reason"), banDuration = s.child("ban").str("duration"),
@@ -38,18 +46,18 @@ object Mappers {
         time = s.str("time"), timestamp = s.num("timestamp").toLong(), map = s.str("map"),
         total = s.num("total").toInt(), joined = s.num("joined").toInt(), status = s.str("status"),
         gameMode = s.str("gameModeName"), categoryId = s.str("categoryId"), categoryName = s.str("categoryName"),
-        type = s.str("type"), roomId = s.str("room_id"), roomPass = s.str("room_pass"), rules = s.str("rules"),
+        type = s.str("type"), roomId = s.str("room_id"), roomPass = s.str("room_pass"), rules = s.rulesText(),
         results = s.child("results").children.map {
             ResultRow(
                 uid = it.str("uid").ifEmpty { it.key ?: "" }, name = it.str("ign", "name"),
-                rank = it.num("rank", "position").toInt(), kills = it.num("kills").toInt(),
-                prize = it.num("prize", "amount", "winning"),
+                rank = it.num("rank", "position").toInt(), kills = it.num("kills", "kill").toInt(),
+                prize = it.num("prize", "amount", "winning", "win"),
             )
         },
     )
 
     fun category(s: DataSnapshot) = Category(
-        id = s.key ?: "", name = s.str("name", "title"), image = s.str("image", "img", "url"), rules = s.str("rules"),
+        id = s.key ?: "", name = s.str("name", "title"), image = s.str("image", "img", "url"), rules = s.rulesText(),
     )
 
     fun banner(s: DataSnapshot) = Banner(id = s.key ?: "", image = s.str("image", "img", "url"), link = s.str("link"))

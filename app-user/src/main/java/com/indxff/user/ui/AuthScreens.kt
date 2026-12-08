@@ -1,5 +1,4 @@
 package com.indxff.user.ui
-import androidx.compose.foundation.ExperimentalFoundationApi
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -29,6 +28,16 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import androidx.compose.ui.platform.LocalContext
 import com.indxff.user.GoogleSignIn
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.indxff.core.util.Phone
+import com.indxff.user.GoogleNeedsLegacy
 import kotlinx.coroutines.launch
 import com.indxff.core.util.APP_LANGUAGES
 import com.indxff.user.MainViewModel
@@ -44,7 +53,8 @@ fun LogoHeader() {
 
 @Composable
 fun AuthScreen(vm: MainViewModel) {
-    var register by remember { mutableStateOf(false) }
+    // mode: landing (first screen) | login | register
+    var mode by rememberSaveable { mutableStateOf("landing") }
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
@@ -56,16 +66,91 @@ fun AuthScreen(vm: MainViewModel) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
 
+    val legacyLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        scope.launch {
+            val r = GoogleSignIn.finishLegacy(res.data)
+            busy = false
+            error = r.exceptionOrNull()?.message
+        }
+    }
+    fun startGoogle() {
+        error = null; busy = true
+        scope.launch {
+            val ex = GoogleSignIn.signIn(ctx).exceptionOrNull()
+            if (ex is GoogleNeedsLegacy) {
+                val i = GoogleSignIn.legacyIntent(ctx)
+                if (i == null) {
+                    busy = false
+                    error = "Google login is not set up yet. Download google-services.json again after adding the SHA-1.\nGoogle login এখনো ready না। SHA-1 যোগ করে google-services.json আবার ডাউনলোড করুন।"
+                } else {
+                    runCatching { legacyLauncher.launch(i) }.onFailure { busy = false; error = "Google login could not open." }
+                }
+            } else {
+                busy = false
+                error = ex?.message
+            }
+        }
+    }
+
+    BackHandler(enabled = mode != "landing") { mode = "landing"; error = null }
+
+    if (mode == "landing") {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 28.dp, vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+        ) {
+            LogoHeader()
+            Spacer(Modifier.height(14.dp))
+            Text("INDxFF", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.height(6.dp))
+            Text("Play Free Fire tournaments & earn real prizes.", textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(36.dp))
+            // Big white Google button (official colours of the "G")
+            Surface(
+                modifier = Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(14.dp)).clickable(enabled = !busy) { startGoogle() },
+                shape = RoundedCornerShape(14.dp),
+                color = Color.White, shadowElevation = 3.dp, border = BorderStroke(1.dp, Color(0xFFDADCE0)),
+            ) {
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    if (busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+                    else {
+                        Image(painterResource(com.indxff.core.R.drawable.ic_google_g), null, Modifier.size(22.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Text("Continue with Google", color = Color(0xFF3C4043), fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                    }
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outline)
+                Text("  or  ", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outline)
+            }
+            Spacer(Modifier.height(16.dp))
+            PrimaryButton("Register with email") { mode = "register"; error = null }
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(onClick = { mode = "login"; error = null }, modifier = Modifier.fillMaxWidth().height(50.dp), shape = RoundedCornerShape(14.dp)) {
+                Text("Login with email", fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.height(12.dp))
+            ErrorText(error)
+        }
+        return
+    }
+
+    val register = mode == "register"
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp).statusBarsPadding(),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().imePadding().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Spacer(Modifier.height(24.dp))
+        Row(Modifier.fillMaxWidth()) {
+            TextButton(onClick = { mode = "landing"; error = null }) { Text("← Back") }
+        }
         LogoHeader()
         Text(if (register) "Create Account" else "Welcome Back", style = MaterialTheme.typography.titleLarge)
         if (register) {
-            OutlinedTextField(name, { name = it }, label = { Text("Username") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(phone, { phone = it }, label = { Text("Phone number") }, singleLine = true,
+            OutlinedTextField(name, { name = it.take(30) }, label = { Text("Username") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(phone, { phone = it.filter { c -> c.isDigit() || c == '+' }.take(15) }, label = { Text("Phone number") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), modifier = Modifier.fillMaxWidth())
         }
         OutlinedTextField(email, { email = it }, label = { Text("Email") }, singleLine = true,
@@ -77,21 +162,17 @@ fun AuthScreen(vm: MainViewModel) {
         PrimaryButton(if (register) "Register" else "Login", busy = busy) {
             error = null
             if (email.isBlank() || pass.isBlank()) { error = "Please fill all fields."; return@PrimaryButton }
-            if (register && (name.isBlank() || phone.length < 10)) { error = "Enter a username and a valid phone number."; return@PrimaryButton }
+            if (register) {
+                if (name.trim().length < 2) { error = "Please enter your name (at least 2 letters)."; return@PrimaryButton }
+                val pp = Phone.problem(phone)
+                if (pp.isNotEmpty()) { error = pp; return@PrimaryButton }
+            }
             busy = true
             val done: (String?) -> Unit = { e -> busy = false; error = e }
             if (register) vm.register(name, email, phone, pass, referral, done) else vm.login(email, pass, done)
         }
-        Text("or", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        OutlinedButton(
-            onClick = {
-                error = null; busy = true
-                scope.launch { val r = GoogleSignIn.signIn(ctx); busy = false; error = r.exceptionOrNull()?.message }
-            },
-            enabled = !busy, modifier = Modifier.fillMaxWidth().height(50.dp), shape = MaterialTheme.shapes.medium,
-        ) { Text("Continue with Google", fontWeight = FontWeight.SemiBold) }
         if (!register) TextButton(onClick = { forgot = true }) { Text("Forgot password?") }
-        TextButton(onClick = { register = !register; error = null }) {
+        TextButton(onClick = { mode = if (register) "login" else "register"; error = null }) {
             Text(if (register) "Already have an account? Login" else "New here? Create an account")
         }
     }
@@ -158,7 +239,6 @@ fun LanguageScreen(vm: MainViewModel) {
 }
 
 @Composable
-@OptIn(ExperimentalFoundationApi::class)
 fun IntroScreen(vm: MainViewModel, images: List<String>) {
     val pager = rememberPagerState(pageCount = { images.size })
     val scope = rememberCoroutineScope()

@@ -65,9 +65,18 @@ class AuthRepository(
     }
 
     suspend fun register(name: String, email: String, phone: String, pass: String, referral: String = ""): Result<Unit> = runCatching {
+        val pd = com.indxff.core.util.Phone.norm(phone)
+        com.indxff.core.util.Phone.problem(pd).takeIf { it.isNotEmpty() }?.let { error(it) }
+        // same check as the web app: a number can belong to one account only (ignore read errors)
+        val taken = runCatching { db.getReference("phone_index/$pd").get().await().value as? String }.getOrNull()
+        if (!taken.isNullOrEmpty()) {
+            val stillThere = runCatching { db.getReference("users/$taken/username").get().await().exists() }.getOrDefault(true)
+            if (stillThere) error("This mobile number is already used by another account.")
+        }
         val u = auth.createUserWithEmailAndPassword(email.trim(), pass).await().user ?: error("Registration failed")
+        runCatching { db.getReference("phone_index/$pd").setValue(u.uid).await() }
         db.getReference("users/${u.uid}").setValue(mapOf(
-            "username" to name.trim(), "email" to email.trim(), "phone" to phone.trim(),
+            "username" to name.trim().replace(Regex("\\s+"), " "), "email" to email.trim(), "phone" to "+91$pd",
             "deposit" to 0, "winning" to 0, "role" to "user",
             "referralCode" to newReferralCode(), "referCount" to 0,
             "createdAt" to com.google.firebase.database.ServerValue.TIMESTAMP,
@@ -160,6 +169,38 @@ class UserRepository(private val db: FirebaseDatabase = FirebaseDatabase.getInst
             if (online) ref.child("online").onDisconnect().setValue(false)
             ref.updateChildren(mapOf("online" to online, "lastSeen" to com.google.firebase.database.ServerValue.TIMESTAMP))
         }
+    }
+
+    /**
+     * Same as the web "Edit Profile": username + phone (+91...) and optionally the photo.
+     * photo: null = remove the photo, a data-url = new photo; only used when changePhoto is true.
+     */
+    suspend fun saveProfile(uid: String, name: String, phoneRaw: String, photo: String?, changePhoto: Boolean, oldPhoneRaw: String): Result<Unit> = runCatching {
+        val clean = name.replace(Regex("\\s+"), " ").trim()
+        if (clean.length < 2) error("Please enter your name (at least 2 letters).")
+        val pd = com.indxff.core.util.Phone.norm(phoneRaw)
+        com.indxff.core.util.Phone.problem(pd).takeIf { it.isNotEmpty() }?.let { error(it) }
+        val owner = runCatching { db.getReference("phone_index/$pd").get().await().value as? String }.getOrNull()
+        if (!owner.isNullOrEmpty() && owner != uid) {
+            val stillThere = runCatching { db.getReference("users/$owner/username").get().await().exists() }.getOrDefault(true)
+            if (stillThere) error("This mobile number is already used by another account.")
+        }
+        val updates = HashMap<String, Any?>()
+        updates["username"] = clean
+        updates["phone"] = "+91$pd"
+        if (changePhoto) updates["profile_pic"] = photo   // null removes the node
+        db.getReference("users/$uid").updateChildren(updates).await()
+        runCatching {
+            db.getReference("phone_index/$pd").setValue(uid).await()
+            val od = com.indxff.core.util.Phone.norm(oldPhoneRaw)
+            if (od.isNotEmpty() && od != pd && db.getReference("phone_index/$od").get().await().value == uid)
+                db.getReference("phone_index/$od").removeValue().await()
+        }
+        runCatching {
+            FirebaseAuth.getInstance().currentUser?.updateProfile(
+                com.google.firebase.auth.UserProfileChangeRequest.Builder().setDisplayName(clean).build())?.await()
+        }
+        Unit
     }
 
     suspend fun setLanguage(uid: String, code: String) {

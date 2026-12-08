@@ -1,5 +1,4 @@
 package com.indxff.user.ui
-import androidx.compose.foundation.ExperimentalFoundationApi
 
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -79,7 +78,6 @@ fun RulesBox(title: String, rules: List<String>) {
 }
 
 @Composable
-@OptIn(ExperimentalFoundationApi::class)
 private fun BannerSlider(banners: List<Banner>) {
     val pager = rememberPagerState(pageCount = { banners.size })
     val uri = LocalUriHandler.current

@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.CardGiftcard
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Star
@@ -69,6 +70,7 @@ fun UserRoot(vm: MainViewModel) {
         lang == null -> LanguageScreen(vm)
         !introSeen && settings.introImages.isNotEmpty() -> IntroScreen(vm, settings.introImages)
         profile?.let { it.banned && (it.bannedUntil <= 0L || it.bannedUntil > System.currentTimeMillis()) } == true -> BannedScreen(vm, profile?.banReason ?: "", profile?.banDuration ?: "")
+        profile?.let { it.phone.isBlank() } == true -> CompleteProfileScreen(vm)
         else -> MainScaffold(vm)
     }
 }
@@ -104,7 +106,7 @@ fun MainScaffold(vm: MainViewModel) {
                     ModalDrawerSheet {
                         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Avatar(profile?.photo ?: "", 64)
-                            Text(profile?.name ?: "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
+                            Text(profile?.name?.ifEmpty { null } ?: profile?.email?.substringBefore("@") ?: "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
                             Text(profile?.email ?: "", color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         HorizontalDivider()
@@ -116,6 +118,7 @@ fun MainScaffold(vm: MainViewModel) {
                         if (settings.features.dailyTasksEnabled)
                             NavigationDrawerItem(label = { Text("Daily Tasks") }, selected = route == "daily", onClick = { go("daily") }, icon = { Icon(Icons.Filled.Star, null) })
                         NavigationDrawerItem(label = { Text("Profile") }, selected = route == "profile", onClick = { go("profile") }, icon = { Icon(Icons.Filled.Person, null) })
+                        NavigationDrawerItem(label = { Text("Edit Profile") }, selected = route == "edit_profile", onClick = { go("edit_profile") }, icon = { Icon(Icons.Filled.Edit, null) })
                         NavigationDrawerItem(label = { Text("Logout") }, selected = false, onClick = { vm.signOut() }, icon = { Icon(Icons.AutoMirrored.Filled.Logout, null) })
                     }
                 }
@@ -143,6 +146,7 @@ fun MainScaffold(vm: MainViewModel) {
                             composable("wallet") { WalletScreen(vm) }
                             composable("gift") { GiftScreen(vm) }
                             composable("profile") { ProfileScreen(vm, nav) }
+                            composable("edit_profile") { EditProfileScreen(vm, onDone = { nav.popBackStack() }) }
                             composable("chat") { ChatHomeScreen(vm, nav) }
                             composable("dm/{uid}", arguments = listOf(navArgument("uid") { type = NavType.StringType })) {
                                 DmScreen(vm, nav, it.arguments?.getString("uid") ?: "")
@@ -202,25 +206,28 @@ private fun AppHeader(
 
 @Composable
 private fun BottomBar(route: String?, chatBadge: Int, onPlay: () -> Unit, onChat: () -> Unit, onFab: () -> Unit, onOffer: () -> Unit, onProfile: () -> Unit) {
-    Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 12.dp) {
-        Column {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline)
-            Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.CenterVertically) {
-                BarItem("Play", Icons.Filled.SportsEsports, route == "home" || route?.startsWith("cat") == true, onPlay, Modifier.weight(1f))
-                BarItem("Chat", Icons.Filled.ChatBubble, route == "chat" || route?.startsWith("dm") == true || route?.startsWith("group") == true, onChat, Modifier.weight(1f), chatBadge)
-                // centre round button (was Add Money in the HTML; now opens the Wallet)
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    Box(
-                        Modifier.offset(y = (-22).dp).size(52.dp)
-                            .shadow(10.dp, CircleShape).background(IndGradient, CircleShape)
-                            .border(4.dp, MaterialTheme.colorScheme.background, CircleShape).clickable(onClick = onFab),
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Icons.Filled.AccountBalanceWallet, "Wallet", tint = Color.White, modifier = Modifier.size(22.dp)) }
+    // The round button sits in a sibling layer ABOVE the bar, so nothing clips it.
+    // Total height = 10 dp (space for the raised part) + 60 dp bar (+ system navigation bar inset).
+    Box(Modifier.fillMaxWidth()) {
+        Surface(Modifier.fillMaxWidth().padding(top = 10.dp), color = MaterialTheme.colorScheme.surface, shadowElevation = 12.dp) {
+            Column(Modifier.navigationBarsPadding()) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+                Row(Modifier.fillMaxWidth().height(59.dp), verticalAlignment = Alignment.CenterVertically) {
+                    BarItem("Play", Icons.Filled.SportsEsports, route == "home" || route?.startsWith("cat") == true, onPlay, Modifier.weight(1f))
+                    BarItem("Chat", Icons.Filled.ChatBubble, route == "chat" || route?.startsWith("dm") == true || route?.startsWith("group") == true, onChat, Modifier.weight(1f), chatBadge)
+                    Spacer(Modifier.weight(1f)) // room for the centre button
+                    BarItem("Offer", Icons.Filled.CardGiftcard, route == "offers", onOffer, Modifier.weight(1f))
+                    BarItem("Profile", Icons.Filled.Person, route == "profile", onProfile, Modifier.weight(1f))
                 }
-                BarItem("Offer", Icons.Filled.CardGiftcard, route == "offers", onOffer, Modifier.weight(1f))
-                BarItem("Profile", Icons.Filled.Person, route == "profile", onProfile, Modifier.weight(1f))
             }
         }
+        // centre round button (was Add Money in the HTML; now opens the Wallet): 56 dp, raised about 10 dp, white ring
+        Box(
+            Modifier.align(Alignment.TopCenter).size(56.dp)
+                .shadow(8.dp, CircleShape).background(IndGradient, CircleShape)
+                .border(4.dp, MaterialTheme.colorScheme.surface, CircleShape).clip(CircleShape).clickable(onClick = onFab),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Icons.Filled.AccountBalanceWallet, "Wallet", tint = Color.White, modifier = Modifier.size(24.dp)) }
     }
 }
 

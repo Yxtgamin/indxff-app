@@ -17,6 +17,7 @@ playServicesAds = "23.2.0"
 ump = "2.2.0"
 credentials = "1.2.2"
 googleid = "1.1.1"
+playServicesAuth = "21.2.0"
 
 [libraries]
 mlkit-text = { module = "com.google.mlkit:text-recognition", version = "16.0.0" }
@@ -48,6 +49,7 @@ play-services-ads = { module = "com.google.android.gms:play-services-ads", versi
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentials" }
 androidx-credentials-play = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleid" }
+play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuth" }
 ump = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
 
 [plugins]
