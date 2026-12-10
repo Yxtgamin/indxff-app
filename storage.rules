@@ -1,0 +1,53 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    function isValidUploadSize() {
+      return request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    match /profile_photos/{uid}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == uid && isValidUploadSize();
+    }
+
+    match /match_proofs/{matchId}/{uid}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == uid && isValidUploadSize();
+    }
+
+    match /offer_proofs/{offerId}/{uid}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == uid && isValidUploadSize();
+    }
+
+    match /chat_media/{chatId}/{allPaths=**} {
+      allow read, write: if isSignedIn() && isValidUploadSize();
+    }
+
+    match /chat_voice/{chatId}/{allPaths=**} {
+      allow read, write: if isSignedIn() && isValidUploadSize();
+    }
+
+    match /group_media/{groupId}/{allPaths=**} {
+      allow read, write: if isSignedIn() && isValidUploadSize();
+    }
+
+    match /banners/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidUploadSize();
+    }
+
+    match /intro_images/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidUploadSize();
+    }
+  }
+}

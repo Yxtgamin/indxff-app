@@ -1,0 +1,251 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "leaderboard_public": {
+      ".read": "auth != null",
+      ".write": false
+    },
+
+    "users": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('users/' + auth.uid + '/role').val() === 'moderator')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('users/' + auth.uid + '/role').val() === 'moderator')",
+        ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin' || (!data.exists() && auth.uid === $uid && newData.child('role').val() === 'user' && newData.child('banned').val() === false && newData.child('deposit').val() === 0 && newData.child('winning').val() === 0 && (!newData.hasChild('balance') || newData.child('balance').val() === 0) && (!newData.hasChild('referCount') || newData.child('referCount').val() === 0)))",
+        "username": { ".write": "auth != null && auth.uid === $uid" },
+        "name": { ".write": "auth != null && auth.uid === $uid" },
+        "phone": { ".write": "auth != null && auth.uid === $uid" },
+        "profile_pic": { ".write": "auth != null && auth.uid === $uid" },
+        "language": { ".write": "auth != null && auth.uid === $uid" },
+        "themeId": { ".write": "auth != null && auth.uid === $uid" },
+        "fontId": { ".write": "auth != null && auth.uid === $uid" },
+        "online": { ".write": "auth != null && auth.uid === $uid" },
+        "lastSeen": { ".write": "auth != null && auth.uid === $uid" },
+        "fcmToken": { ".write": "auth != null && auth.uid === $uid" },
+        "deposit": { ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')" },
+        "winning": { ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')" },
+        "balance": { ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')" },
+        "role": { ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')" },
+        "banned": { ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')" },
+        "ban": { ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')" },
+        "referCount": { ".write": false },
+        "rewardClaimed": { ".write": false }
+      }
+    },
+
+    "transactions": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+
+    "gift_codes": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      "$code": {
+        ".read": "auth != null && (data.child('creator').val() === auth.uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": false
+      }
+    },
+
+    "gift_idx": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": false
+      }
+    },
+
+    "matches": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+
+    "match_participants": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+
+    "match_proofs": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('users/' + auth.uid + '/role').val() === 'moderator')",
+      "$matchId": {
+        "$proofId": {
+          ".read": "auth != null && (data.child('uid').val() === auth.uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('users/' + auth.uid + '/role').val() === 'moderator')",
+          ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+        }
+      }
+    },
+
+    "categories": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "banners": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "home_rules": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "intro_images": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "app_settings": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+
+    "offer_claims": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+    "offer_proofs": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      "$proofId": {
+        ".read": "auth != null && (data.child('uid').val() === auth.uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+    "promo_requests": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      "$reqId": {
+        ".read": "auth != null && (data.child('uid').val() === auth.uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+
+    "notifications": {
+      ".read": true,
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "user_notifications": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+
+    "chats": {
+      "$chatId": {
+        ".read": "auth != null && $chatId.contains(auth.uid)",
+        ".write": "auth != null && $chatId.contains(auth.uid)"
+      }
+    },
+    "user_chats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (auth.uid === $uid || root.child('users/' + auth.uid).exists())"
+      }
+    },
+    "chat_media": {
+      "$mediaId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "chat_read": { "$chatId": { ".read": "auth != null && $chatId.contains(auth.uid)", ".write": "auth != null && $chatId.contains(auth.uid)" } },
+    "chat_typing": { "$chatId": { ".read": "auth != null && $chatId.contains(auth.uid)", ".write": "auth != null && $chatId.contains(auth.uid)" } },
+    "chat_blocks": { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
+
+    "groups": {
+      ".read": "auth != null",
+      "$gid": {
+        ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid || root.child('group_members/' + $gid + '/' + auth.uid + '/role').val() === 'admin' || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin' || !newData.child('banned').exists() || newData.child('banned').val() === data.child('banned').val())",
+        "banned": { ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')" }
+      }
+    },
+    "group_members": { ".read": "auth != null", ".write": "auth != null" },
+    "group_msgs": { ".read": "auth != null", ".write": "auth != null" },
+    "group_reads": { "$gid": { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } } },
+    "group_requests": { ".read": "auth != null", ".write": "auth != null" },
+    "user_groups": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$gid": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('groups/' + $gid + '/owner').val() === auth.uid || root.child('group_members/' + $gid + '/' + auth.uid + '/role').val() === 'admin' || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+        }
+      }
+    },
+    "group_store_sales": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      ".write": false
+    },
+    "font_files": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+
+    "mod_reports": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('users/' + auth.uid + '/role').val() === 'moderator')",
+      "$reportId": { ".write": "auth != null" }
+    },
+    "device_links": {
+      "$deviceId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+    "phone_index": {
+      "$phone": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.val() === auth.uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+    "deleted_emails": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "user_requests": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      "$reqId": {
+        ".read": "auth != null && data.child('uid').val() === auth.uid",
+        ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+
+    "config": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "quiz_questions": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    },
+    "daily_progress": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+      }
+    },
+    "ad_rewards": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+        ".write": false
+      }
+    },
+    "ad_nonces": {
+      ".read": false,
+      ".write": false
+    },
+    "app_config": {
+      ".read": "auth != null",
+      ".write": false
+    },
+    "app_config_history": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      ".write": false
+    },
+    "admob_settings": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      ".write": false
+    },
+    "admin_activity_log": {
+      ".read": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')",
+      ".write": "auth != null && (auth.token.admin === true || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+    }
+  }
+}

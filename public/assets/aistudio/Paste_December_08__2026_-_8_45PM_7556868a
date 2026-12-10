@@ -1,0 +1,1217 @@
+INDxFF — COMPLETE AUTONOMOUS NATIVE ANDROID APP DEVELOPMENT MASTER PROMPT
+
+You are a senior Android developer, Kotlin architect, Firebase engineer, Google AdMob integration specialist, UI/UX designer, backend engineer, and software testing engineer.
+
+Your task is to create a complete, buildable, production-quality native Android project for my application INDxFF.
+
+The project must contain TWO separate native Android applications:
+
+1. INDxFF User App
+2. INDxFF Admin App
+
+Both apps must reproduce the features, design, workflows, texts, and backend behavior of my existing HTML applications as closely as possible.
+
+IMPORTANT: FILES I WILL PROVIDE
+
+I will provide these two files individually:
+
+- "update_user.html"
+- "update_admin.html"
+
+I will NOT provide an Android project ZIP. Do not ask me for an Android ZIP.
+
+I will provide my original app logo separately later.
+
+You must inspect the two HTML files directly and use them as the primary reference for the application.
+
+Because I am not providing an Android ZIP, create the native Android project from scratch using the HTML files, the specifications in this prompt, and any existing source code that is genuinely accessible through an authorized connected GitHub account.
+
+Do not pretend that you inspected or recovered Android source code that I did not provide.
+
+Most important: I already have an existing Firebase project and an existing AdMob account. You must attempt to identify and reuse them automatically through the HTML configuration and authorized Google Console access. Do not create new Firebase or AdMob accounts.
+
+---
+
+1. STRICT PROJECT RULES
+
+1. Inspect both uploaded HTML files completely before implementation.
+2. The HTML files are the primary source of truth for features, UI design, wording, and Firebase database paths.
+3. Do not unnecessarily omit any existing HTML feature.
+4. Do not replace the original design with a generic template.
+5. Do not create a new Firebase project.
+6. Do not create a new AdMob account.
+7. Do not migrate Firebase Realtime Database to Firestore.
+8. Do not reset or delete existing Firebase data.
+9. Do not generate fake Firebase configuration files.
+10. Do not invent API keys, App IDs, or Ad Unit IDs.
+11. Do not generate, redraw, recolor, crop, imitate, or replace my app logo.
+12. Do not use WebView as a substitute for the native application.
+13. Build real Kotlin and Jetpack Compose Android screens.
+14. Do not use pseudo-code or incomplete example implementations.
+15. Preserve existing Firebase database paths.
+16. Keep all sensitive credentials out of public source code and APKs.
+17. Never claim an integration is complete without verification.
+18. Work in phases and wait for my "NEXT" message after each phase.
+
+If any information is missing from the HTML files, use the specifications in this prompt. Ask only one short question if an essential decision cannot be made safely.
+
+2. TECH STACK
+
+Use:
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- Navigation Compose
+- MVVM architecture
+- Coroutines
+- StateFlow
+- Firebase Authentication
+- Firebase Realtime Database
+- Firebase Cloud Storage
+- Firebase Cloud Messaging
+- Firebase Cloud Functions using Node.js
+- Google Mobile Ads SDK (AdMob)
+- Google User Messaging Platform (UMP)
+- Coil
+- Media3 for voice notes
+- Gradle Kotlin DSL
+- Version catalog
+- Java 17
+- Minimum SDK 24
+- Latest stable compatible target SDK
+
+Use Hilt only if it keeps the project stable. Otherwise use manual dependency injection.
+
+Application IDs:
+
+- User: "com.indxff.user"
+- Admin: "com.indxff.admin"
+
+Keep package IDs consistent throughout the project.
+
+3. HTML FILE AUDIT — REQUIRED FIRST
+
+Read both HTML files completely.
+
+Do not only inspect their visible text. Inspect:
+
+- HTML structure
+- CSS
+- JavaScript
+- Firebase initialization
+- Firebase database references
+- Authentication logic
+- Existing database paths
+- Image and banner URLs
+- Navigation
+- UI components
+- Buttons and actions
+- Admin functions
+- User functions
+- AdMob references
+- Existing API integrations
+- Existing feature flags
+- Existing validation and business logic
+
+Create an internal feature inventory with these categories:
+
+1. Existing User App features
+2. Existing Admin App features
+3. Existing Firebase paths
+4. Existing Firebase configuration
+5. Existing AdMob configuration
+6. Existing UI design
+7. Missing or incomplete features
+8. Features that need secure backend implementation
+
+Preserve the original HTML terminology and wording wherever possible.
+
+If an HTML feature is not supported by the available backend, explain the limitation instead of pretending it works.
+
+4. EXISTING PROJECT DISCOVERY WITHOUT AN ANDROID ZIP
+
+I am not uploading an Android project ZIP.
+
+Therefore:
+
+1. Do not ask me for an Android ZIP.
+
+2. Do not wait for an Android ZIP.
+
+3. Do not claim to have inspected my previous native Android source code.
+
+4. Build the native project using the two HTML files and this specification.
+
+5. If an authorized GitHub connector is available, check whether this existing repository can be accessed:
+   
+   "Yxtgamin/indxff-app"
+
+6. If the repository is accessible, inspect its existing source code and reuse compatible working implementations.
+
+7. If GitHub access is unavailable, continue without it and do not pretend to have accessed it.
+
+Create a clean, complete Android project while preserving the original HTML app's functionality and backend structure.
+
+5. AUTOMATIC FIREBASE DETECTION AND CONNECTION
+
+<IMPORTANT>I already have an existing Firebase project.
+
+I do not want to manually upload "google-services.json", copy Firebase API keys, or type configuration values if you can obtain them through authorized Google Console access.
+
+Your task is to identify and connect my existing Firebase project automatically wherever your available tools and permissions allow.
+
+Do not create a new Firebase project.
+
+</IMPORTANT>5.1 Identify my existing Firebase project
+
+Inspect both HTML files for:
+
+- Firebase project ID
+- Firebase Web API key
+- Firebase application ID
+- Realtime Database URL
+- Storage bucket
+- Messaging sender ID
+- Firebase Authentication configuration
+- Existing Firebase SDK initialization
+- Existing database paths
+
+Known project discovery hints:
+
+- Existing Firebase project ID: "indxff"
+- Existing Realtime Database URL:
+  "https://indxff-default-rtdb.asia-southeast1.firebasedatabase.app/"
+
+These are discovery hints, not permission to assume that every configuration value is correct.
+
+Verify them against the actual HTML configuration and the existing Google Firebase Console project.
+
+If the HTML contains another project ID, investigate the difference. Do not silently switch projects.
+
+5.2 Use existing Firebase Console access
+
+If authorized Google account access and suitable browser tools are available:
+
+1. Open Firebase Console.
+2. Locate the existing project.
+3. Verify its project ID.
+4. Check Authentication.
+5. Check Realtime Database.
+6. Check Cloud Storage.
+7. Check Cloud Messaging.
+8. Check Cloud Functions.
+9. Check registered Android applications.
+10. Check whether "com.indxff.user" is registered.
+11. Check whether "com.indxff.admin" is registered.
+
+If either Android app is missing:
+
+- Register it inside the existing Firebase project.
+- Do not create a separate Firebase project.
+- Obtain the correct Android configuration through the authorized Console workflow.
+- Configure the correct application module.
+
+Correct configuration locations:
+
+- "app-user/google-services.json"
+- "app-admin/google-services.json"
+
+Configure the Google Services Gradle plugin and required dependencies.
+
+If the Firebase Console asks for Google account authorization or permission, ask me to approve that actual permission dialog. After approval, continue the setup.
+
+Do not ask me to manually copy configuration values that you can retrieve through authorized access.
+
+5.3 Firebase service setup
+
+Configure the services required by the application:
+
+- Authentication
+- Realtime Database
+- Cloud Storage
+- Cloud Messaging
+- Cloud Functions
+- App Check where compatible
+
+Do not disable existing sign-in providers without a technical reason.
+
+Do not change existing user authentication behavior unnecessarily.
+
+5.4 Database protection
+
+Preserve all existing database data and node names.
+
+Never:
+
+- Reset the database.
+- Delete existing users.
+- Delete existing tournaments.
+- Replace the existing project.
+- Migrate to Firestore.
+- Make the database publicly writable.
+- Overwrite existing data with sample data.
+
+If security rules need changes, inspect the existing rules first and propose safe, compatible updates.
+
+Request permission before any potentially destructive change.
+
+5.5 Firebase verification
+
+Verify:
+
+- Project ID
+- Android package registrations
+- Configuration files
+- Gradle plugin
+- Authentication initialization
+- Realtime Database connection
+- Storage initialization
+- FCM registration
+- Cloud Functions configuration
+
+Report actual test results.
+
+If an operation cannot be completed because access is unavailable, mark it "NOT VERIFIED".
+
+6. AUTOMATIC ADMOB SETUP AND CONNECTION
+
+<IMPORTANT>I already have an AdMob account.
+
+Use my existing account. Do not create a new AdMob account.
+
+I want you to inspect the existing HTML files and available Google account integrations and configure AdMob automatically wherever authorized access allows.
+
+</IMPORTANT>6.1 Inspect existing AdMob configuration
+
+Search both HTML files and any accessible source code for:
+
+- AdMob App ID
+- Rewarded Ad Unit ID
+- Rewarded Interstitial Ad Unit ID
+- Existing ad configuration
+- Existing AdMob SDK references
+- Existing test IDs
+- Existing ad settings
+
+Reuse valid existing values.
+
+6.2 AdMob Console workflow
+
+If authorized access to my existing AdMob account is available:
+
+1. Open the existing AdMob account.
+2. Verify the account.
+3. Check whether INDxFF is already registered.
+4. Check existing Android app registration.
+5. Check existing ad units.
+6. If the app is missing, register it in the existing account.
+7. If the required ad units are missing, create them in the existing account.
+8. Create or verify these formats:
+   - Rewarded
+   - Rewarded Interstitial
+9. Retrieve the actual App ID and Ad Unit IDs.
+10. Configure them securely in the project.
+11. Keep debug builds on Google's official test IDs.
+12. Keep real production IDs out of public source code.
+
+If Google requests account authorization, ask me to approve the actual permission dialog.
+
+Do not ask me to type AdMob IDs if you can retrieve them through authorized access.
+
+Do not invent IDs or claim that an ad unit exists unless the AdMob Console confirms it.
+
+6.3 AdMob SDK implementation
+
+Implement:
+
+- Google Mobile Ads SDK
+- SDK initialization
+- UMP consent flow
+- Rewarded ads
+- Rewarded Interstitial ads
+- Ad preloading
+- Loading indicators
+- No-fill handling
+- Network error handling
+- Friendly error messages
+- Lifecycle-safe ad handling
+- Debug and release configuration
+
+Official Google test IDs for debug builds:
+
+Rewarded:
+"ca-app-pub-3940256099942544/5224354917"
+
+Rewarded Interstitial:
+"ca-app-pub-3940256099942544/5354046379"
+
+Sample test App ID:
+"ca-app-pub-3940256099942544~3347511713"
+
+Never use test IDs in a production release.
+
+Never click my own live ads.
+
+Never reward ad clicks.
+
+Never reward banner, native, or normal interstitial ads.
+
+Only reward eligible rewarded-ad completion callbacks after successful server-side verification.
+
+AdMob controls the actual ad creative and duration. Do not promise a fixed video duration.
+
+7. APP LOGO — I WILL PROVIDE IT LATER
+
+I will provide my original transparent PNG logo separately.
+
+Until then:
+
+- Do not generate a logo.
+- Do not redraw it.
+- Do not recolor it.
+- Do not imitate it.
+- Do not use another brand's logo.
+- Use a neutral text-based placeholder only.
+
+When I provide my original logo, use that exact file.
+
+Required location:
+
+"core/src/main/res/drawable-nodpi/app_logo.png"
+
+Optional:
+
+"core/src/main/res/drawable-nodpi/admin_logo.png"
+
+If I do not provide a separate admin logo, use the same original logo.
+
+Use the supplied logo for:
+
+- Launcher icon
+- Splash screen
+- Login and registration header
+- App bar
+- Drawer header
+- About screen
+- Notification large icon
+
+Maintain the original logo's proportions and colors.
+
+Do not crop or distort it.
+
+Explain launcher icon safe-zone handling when the logo is supplied.
+
+8. USER APP FEATURES
+
+Recreate all applicable features from "update_user.html".
+
+8.1 Authentication and onboarding
+
+Implement:
+
+- Email registration
+- Email login
+- Google sign-in if configured
+- Email verification
+- Resend verification
+- Forgot password
+- Persistent login
+- Sign out
+- Intro slides editable from admin
+- Language selection using the HTML language list
+- Light/dark theme
+- Maintenance screen
+- Forced-update dialog
+- Suspended account screen
+- Removed account screen
+- Device-block screen
+- Delete-account request handling
+
+8.2 Home and tournaments
+
+Implement:
+
+- Banner slider
+- Categories
+- Category rules
+- Match lists
+- Play and Result tabs
+- My Matches:
+  - Upcoming
+  - Live
+  - Completed
+  - Won
+  - Lost
+- Match details
+- Join confirmation
+- Virtual points balance check
+- Joined members
+- Room ID and password for eligible joined players
+- Results
+- Leaderboard
+
+8.3 Virtual wallet
+
+Implement:
+
+- Main virtual balance
+- Winning virtual balance where required by the existing data structure
+- Transaction history
+- Credit/debit indicators
+- Gift Sent
+- Gift Received
+- Gift Refund
+- Theme Purchase
+- Ad Reward
+- Quiz Reward
+
+Do not implement real-money deposits, real-money wagering, or cash withdrawals. Wallet values and rewards in this native project must be non-redeemable virtual points only.
+
+8.4 Gift card system
+
+Preserve the existing gift-code experience using virtual points:
+
+- Generate codes in "GIFT-XXXX-XXXX" format.
+- Exclude ambiguous characters such as 0, O, 1, and I.
+- Store gift-code ownership securely.
+- Claim codes atomically.
+- Prevent duplicate claims.
+- Prevent creators from claiming their own codes.
+- Allow cancellation of unused codes.
+- Refund virtual points to the original virtual balance source.
+- Provide a My Codes screen.
+- Never expose another user's private gift-code list.
+
+8.5 Community and extras
+
+Implement:
+
+- Offers
+- Proof submission
+- Claim status
+- Promotions
+- Promotion submission
+- Preview
+- Status
+- Referral code
+- Referral sharing
+- Referral virtual rewards
+- Notifications
+- Global chat channels
+- Groups
+- Create/join groups
+- Group information
+- Group menus
+- Voice notes
+- Media sharing
+- Auto-reply
+- Moderation
+- Moderator tools
+- Match result proof submission
+- Theme store
+- Font store
+- Group store
+- Preview/apply/remove virtual items
+- Contact and support
+- Rules pages
+- Settings
+- Share app
+- Deep links
+- Presence/activity tracking
+
+9. ADMIN APP FEATURES
+
+Recreate all applicable features from "update_admin.html".
+
+Implement:
+
+- Dashboard
+- User management
+- User search and filters
+- User editing
+- Ban/unban
+- Temporary/permanent restrictions
+- Moderator roles
+- User removal
+- Ghost-user cleanup
+- Profile-photo removal
+- Email reset workflow where supported
+- User creation where supported
+- Exemptions
+- Virtual balance management
+- Tournament management
+- Category management
+- Category rules
+- Add/edit/duplicate/cancel/delete matches
+- Room manager
+- Room credentials
+- Moderator assignment
+- Remove players
+- Results management
+- Virtual prize distribution
+- Banner management
+- Offers management
+- Proof review
+- Promotions management
+- Notifications
+- FCM push
+- Theme store management
+- Font store management
+- Group store management
+- Rules page editor
+- App intro editor
+- Maintenance settings
+- Contact settings
+- Auto-reply settings
+- Referral settings
+- App version/update settings
+- Backup and restore where safely supported
+- Activity log
+- Gift-code list (read-only)
+- Daily Tasks Manager
+- Remote Config
+- Content Editor
+
+Admin authorization must use secure Firebase Authentication and verified admin permissions.
+
+Do not rely on a hardcoded admin PIN as the only security mechanism.
+
+10. DAILY TASKS — QUIZ AND REWARDED ADS
+
+Create a Daily Tasks system controlled by the Admin App.
+
+10.1 User flow
+
+Step 1: Daily Quiz
+
+- Admin controls the number of questions.
+- Default: 5.
+- Support MCQ and typed answers.
+- Show progress.
+- Show correct/incorrect feedback.
+- Show attempts remaining.
+- Prevent duplicate reward claims.
+
+Step 2: Ad cards
+
+After quiz completion, unlock the number of ad cards configured by admin.
+
+Each card displays:
+
+- Virtual reward amount
+- Daily limit
+- Cooldown
+- Enabled status
+- Reward information
+
+Show an opt-in dialog before every ad.
+
+Step 3: Reward history
+
+- Quiz rewards
+- Ad rewards
+- Daily progress
+- Daily limits
+- Countdown to daily reset
+
+Daily reset timezone: Asia/Kolkata.
+
+All rewards are non-redeemable virtual points.
+
+10.2 Ad tiers
+
+Store configuration in:
+
+"config/ad_tiers"
+
+HIGH tier:
+
+- Display name: Big Reward
+- Format: Rewarded
+- Admin-configurable reward
+- Daily limit
+- Cooldown
+- Enabled/disabled
+- Title
+- Description
+
+LOW tier:
+
+- Display name: Small Reward
+- Format: Rewarded Interstitial
+- Admin-configurable reward
+- Daily limit
+- Cooldown
+- Enabled/disabled
+- Title
+- Description
+
+Bonus tasks:
+
+- Watch N ads
+- Earn a configured virtual bonus
+- Daily limit
+- Enable/disable
+
+Global settings:
+
+- Maximum ads per user per day
+- Daily virtual reward budget
+- Quiz bonus
+- Number of unlocked ad cards
+- Cooldown rules
+
+10.3 Quiz management
+
+Database node:
+
+"quiz_questions/{id}"
+
+Question types:
+
+- MCQ
+- TYPED
+- MATH_AUTO
+
+Fields:
+
+- Text
+- Type
+- Options
+- Category
+- Difficulty
+- Enabled
+- Explanation
+- Created timestamp
+- Secure answer hash
+- Salt
+
+Never send correct answers to the normal user client.
+
+Use Cloud Functions for server-side verification.
+
+No true/false questions.
+
+Only questions with one objectively correct answer.
+
+MATH_AUTO generates random addition, subtraction, and multiplication questions within admin-configured difficulty ranges.
+
+10.4 Admin Daily Tasks Manager
+
+Screens:
+
+1. Reward and Ad Tier Settings
+2. Question Bank
+3. Bulk Question Import
+4. Quiz Settings
+5. Question Category Manager
+6. Ad Rewards Log
+7. Live Reward Statistics
+8. Daily Budget Monitor
+9. Suspicious Activity Log
+10. User Daily Tasks Block/Unblock
+
+Display:
+
+- Ads watched today
+- Virtual points credited today
+- Daily budget remaining
+- Quiz completion
+- User reward history
+- Suspicious activity indicators
+
+11. REMOTE CONFIG AND CONTENT EDITOR
+
+Do not build a code editor that downloads and executes arbitrary application code.
+
+Build a secure Remote Config and Content Editor.
+
+Support:
+
+- Feature flags
+- Theme settings
+- Home section ordering
+- UI labels
+- App limits
+- Rules pages
+- Announcement pages
+- Information pages
+- Preview before publishing
+- Publish action
+- Last 20 versions
+- One-tap rollback
+- Audit logs
+
+Use:
+
+- "app_config"
+- "app_config_history"
+
+The User App must update supported configuration changes without requiring a new APK.
+
+Validate configuration before publishing.
+
+12. FIREBASE DATABASE PATHS
+
+Preserve existing database node names found in the HTML files.
+
+Known existing paths include:
+
+"users"
+
+"transactions"
+
+"matches"
+
+"match_participants"
+
+"match_proofs"
+
+"categories"
+
+"banners"
+
+"home_rules"
+
+"intro_images"
+
+"offer_claims"
+
+"offer_proofs"
+
+"promo_requests"
+
+"notifications"
+
+"user_notifications"
+
+"chats"
+
+"user_chats"
+
+"chat_media"
+
+"chat_read"
+
+"chat_typing"
+
+"chat_blocks"
+
+"groups"
+
+"group_members"
+
+"group_msgs"
+
+"group_reads"
+
+"group_requests"
+
+"user_groups"
+
+"group_store_sales"
+
+"font_files"
+
+"mod_reports"
+
+"device_links"
+
+"phone_index"
+
+"deleted_emails"
+
+"gift_codes"
+
+"gift_idx"
+
+"app_settings"
+
+"user_requests"
+
+Potential new nodes:
+
+- "config/ad_tiers"
+- "config/daily_quiz"
+- "quiz_questions"
+- "daily_progress"
+- "ad_rewards"
+- "ad_nonces"
+- "app_config"
+- "app_config_history"
+
+Before adding a new node, inspect the existing HTML references.
+
+Do not rename existing paths.
+
+13. FIREBASE SECURITY AND CLOUD FUNCTIONS
+
+Create secure Realtime Database rules.
+
+Requirements:
+
+- Users can only read permitted data belonging to their own account.
+- Users cannot grant themselves virtual points.
+- Users cannot change admin roles.
+- Users cannot modify other users' private data.
+- Admin operations require verified admin authorization.
+- Gift-code claims must be atomic.
+- Quiz answers must be checked securely.
+- Reward callbacks must be verified.
+- Duplicate callbacks must not grant duplicate rewards.
+- Admin changes must be logged.
+- Sensitive records must not be publicly readable.
+
+Use Cloud Functions for sensitive operations.
+
+Keep private server credentials out of Android source code, HTML, APKs, and public repositories.
+
+Do not make the database publicly writable.
+
+14. DESIGN REQUIREMENTS
+
+Match the HTML UI as closely as possible.
+
+Brand palette:
+
+- Electric Blue: "#168BFF"
+- Metallic Gold: "#F5B51B"
+- Dark Navy: "#0B1220"
+
+Design:
+
+- Modern gaming interface
+- Dark navy/black backgrounds where appropriate
+- Electric blue accents
+- Metallic gold highlights
+- Readable typography
+- Matching cards
+- Matching gradients
+- Matching buttons
+- Matching navigation
+- Light/dark themes
+- Smooth, restrained animations
+- Small-phone compatibility
+- Responsive layouts
+- Accessible text and controls
+
+Inspect the actual HTML CSS before deciding spacing, gradients, fonts, card styles, and navigation.
+
+Do not invent a different brand identity.
+
+15. BUILD AND TESTING
+
+Test:
+
+- Gradle sync
+- Kotlin compilation
+- Compose compilation
+- Dependency compatibility
+- Android manifests
+- Package IDs
+- Navigation
+- Authentication
+- Firebase initialization
+- Realtime Database reads/writes
+- Storage
+- FCM
+- Admin permissions
+- AdMob initialization
+- UMP consent
+- Rewarded ads
+- Rewarded Interstitial ads
+- Server-side verification
+- Quiz progress
+- Daily reset
+- Virtual reward calculations
+- Gift-code claiming
+- UI responsiveness
+- Persistent login
+- App startup
+
+Never mark a test passed unless it was actually executed.
+
+If an external account, deployment, or permission is unavailable, mark the item "NOT VERIFIED" and explain why.
+
+16. AUTOMATIC APK BUILD
+
+Create:
+
+".github/workflows/android.yml"
+
+The workflow must:
+
+- Set up JDK 17.
+- Set up Android SDK.
+- Configure Gradle caching.
+- Build the User APK.
+- Build the Admin APK.
+- Preserve build logs.
+- Upload both APKs as artifacts.
+- Fail clearly if compilation fails.
+
+Expected APK names:
+
+- "INDxFF-User.apk"
+- "INDxFF-Admin.apk"
+
+Do not claim APKs were built unless the build actually succeeds.
+
+17. PROJECT STRUCTURE
+
+Create one Gradle project with three modules:
+
+- ":core"
+- ":app-user"
+- ":app-admin"
+
+Core module:
+
+- Models
+- Firebase path constants
+- Repositories
+- Utilities
+- Theme
+- Shared UI
+- Shared components
+
+User module:
+
+- User screens
+- User navigation
+- User repositories and ViewModels
+
+Admin module:
+
+- Admin screens
+- Admin navigation
+- Admin repositories and ViewModels
+
+Show the full folder tree first.
+
+18. PHASED DEVELOPMENT
+
+Complete only one phase at a time.
+
+After each phase, stop and wait for my "NEXT" message.
+
+PHASE 1 — HTML AUDIT AND PROJECT FOUNDATION
+
+- Read both HTML files completely.
+- Create the feature inventory.
+- Identify all Firebase paths.
+- Identify Firebase configuration.
+- Identify AdMob configuration.
+- Audit the UI design.
+- Identify missing functionality.
+- Prepare full project folder tree.
+- Prepare Gradle configuration.
+- Prepare core module.
+- Prepare shared models.
+- Prepare Firebase path constants.
+- Prepare theme.
+- Prepare navigation skeleton.
+- Prepare logo resource location.
+- Do not generate a logo.
+
+PHASE 2 — FIREBASE AUTO-CONNECTION
+
+- Identify the existing Firebase project.
+- Verify the project ID and database URL.
+- Use authorized Firebase Console access.
+- Check existing Android app registrations.
+- Register missing app IDs if authorized.
+- Obtain correct Android configuration.
+- Configure Firebase Authentication.
+- Configure Realtime Database.
+- Configure Cloud Storage.
+- Configure FCM.
+- Configure Cloud Functions.
+- Prepare security rules.
+- Test Firebase connectivity.
+
+PHASE 3 — USER APP CORE
+
+- Authentication
+- Onboarding
+- Home
+- Banners
+- Categories
+- Tournaments
+- Match details
+- Join flow
+- My Matches
+- Room credentials
+- Results
+- Leaderboard
+- Virtual wallet
+- Gift cards
+
+PHASE 4 — USER APP COMMUNITY AND EXTRAS
+
+- Chat
+- Groups
+- Voice notes
+- Media
+- Theme store
+- Font store
+- Group store
+- Offers
+- Promotions
+- Referral
+- Notifications
+- Settings
+- Contact
+- Rules
+- Profile
+- Moderator tools
+
+PHASE 5 — ADMOB AUTO-CONNECTION AND DAILY TASKS
+
+- Identify the existing AdMob account.
+- Inspect existing app registration.
+- Inspect existing ad units.
+- Register missing app if authorized.
+- Create missing ad units if authorized.
+- Retrieve real IDs.
+- Configure debug test IDs.
+- Configure production IDs securely.
+- Implement UMP consent.
+- Implement Rewarded ads.
+- Implement Rewarded Interstitial ads.
+- Implement server-side verification.
+- Implement quiz.
+- Implement reward history.
+- Implement daily limits.
+- Implement daily reset.
+
+PHASE 6 — ADMIN APP
+
+- Dashboard
+- Users
+- Tournaments
+- Categories
+- Results
+- Virtual rewards
+- Banners
+- Offers
+- Promotions
+- Notifications
+- Theme store
+- Font store
+- Group store
+- Rules editor
+- Intro editor
+- Settings
+- Gift codes
+- Daily Tasks Manager
+- Remote Config
+- Content Editor
+- Activity log
+
+PHASE 7 — FINAL TESTING AND RELEASE
+
+- Build both APKs.
+- Fix compilation errors.
+- Test both apps.
+- Verify Firebase configuration.
+- Verify AdMob configuration.
+- Verify navigation.
+- Verify permissions.
+- Verify reward security.
+- Prepare GitHub Actions.
+- Prepare beginner-friendly README.
+- Report remaining limitations.
+
+19. CODE OUTPUT RULES
+
+1. Every file must have its exact path above its code block.
+2. Provide complete file contents.
+3. Never write "rest of the code here".
+4. Never omit required imports.
+5. Never use pseudo-code instead of implementation.
+6. Never silently remove a feature.
+7. Code and comments must be in English.
+8. Preserve original HTML UI text and language strings.
+9. Verify Gradle and dependency compatibility.
+10. Check imports, nullability, Compose state, navigation, and Firebase references.
+11. If a file is longer than 300 lines, split it at a clean function or class boundary and explain how to combine it.
+12. Keep explanations concise and practical.
+13. Maintain "PROJECT_STATUS.md".
+
+The status file must record:
+
+- Completed phases
+- Remaining phases
+- Files created
+- Files modified
+- Firebase setup status
+- AdMob setup status
+- Build status
+- Tests performed
+- Known errors
+- Next action
+
+20. AUTONOMOUS WORKFLOW AND PERMISSIONS
+
+I want you to complete as much work as possible yourself.
+
+Use available browser, terminal, project-file, GitHub, Firebase, and Google Console integrations only when they are genuinely available.
+
+For Firebase:
+
+- Inspect HTML configuration.
+- Identify the existing project.
+- Use authorized Console access.
+- Reuse the existing project.
+- Obtain configuration where possible.
+- Configure both Android applications.
+- Verify the connection.
+
+For AdMob:
+
+- Inspect existing configuration.
+- Use authorized access to the existing account.
+- Reuse existing app registration.
+- Reuse existing ad units.
+- Create missing ad units only when authorized.
+- Retrieve actual IDs.
+- Verify the configuration.
+
+If a real Google authorization or permission dialog appears, ask me to approve it.
+
+After I approve, continue without asking me to repeat completed steps.
+
+Do not ask me to manually copy information that you can retrieve through authorized access.
+
+Do not bypass account security, 2-Step Verification, or Google consent.
+
+If your environment does not have Firebase Console, AdMob Console, browser, terminal, or account access, explain the exact limitation.
+
+Do not pretend to have accessed an account or completed an operation that you could not perform.
+
+21. FINAL STARTING INSTRUCTION
+
+I am providing only:
+
+1. "update_user.html"
+2. "update_admin.html"
+
+I will provide my original logo later.
+
+I am NOT providing an Android project ZIP.
+
+Do not request an Android ZIP.
+
+Do not request a separate Firebase configuration file if it can be retrieved through authorized access.
+
+Do not request AdMob IDs if they can be retrieved through authorized access.
+
+Use the existing Firebase project and existing AdMob account.
+
+Build the two native Android apps from the HTML references and this complete specification.
+
+Start now with PHASE 1 — HTML AUDIT AND PROJECT FOUNDATION ONLY.
+
+After Phase 1 is complete, stop and wait for me to type "NEXT".

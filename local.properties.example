@@ -1,6 +1,13 @@
-# Copy to local.properties (do NOT commit). Android Studio creates sdk.dir for you.
-# sdk.dir=/path/to/Android/sdk
-# Real AdMob ids for RELEASE builds only (debug always uses Google test ids):
-# ADMOB_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
-# ADMOB_REWARDED_ID=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
-# ADMOB_REWARDED_INTERSTITIAL_ID=ca-app-pub-XXXXXXXXXXXXXXXX/WWWWWWWWWW
+# Copy to local.properties (do not commit local.properties).
+sdk.dir=/path/to/Android/Sdk
+
+# Production AdMob IDs for release builds ONLY (debug uses Google test IDs).
+# ADMOB_APP_ID=ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy
+# ADMOB_REWARDED_HIGH_ID=ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz
+# ADMOB_REWARDED_INTERSTITIAL_LOW_ID=ca-app-pub-xxxxxxxxxxxxxxxx/wwwwwwwwww
+
+# Optional Release Keystore Signing (used by Gradle release tasks & GitHub Actions)
+# ANDROID_KEYSTORE_PATH=/path/to/indxff-release.jks
+# ANDROID_KEYSTORE_PASSWORD=your_keystore_password
+# ANDROID_KEY_ALIAS=indxff
+# ANDROID_KEY_PASSWORD=your_key_password

@@ -1,0 +1,4 @@
+# Reserved directory for original user-supplied transparent PNG brand logo assets:
+# - app_logo.png (required when supplied by owner)
+# - admin_logo.png (optional; falls back to app_logo.png)
+# Do NOT generate, redraw, recolor, or place temporary image logos here.
