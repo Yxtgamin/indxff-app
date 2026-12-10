@@ -61,6 +61,7 @@ import com.indxff.user.vm.CommunityAndStoreViewModel
 import com.indxff.user.vm.DailyTasksUiState
 import com.indxff.user.vm.DailyTasksViewModel
 import com.indxff.user.vm.HomeAndMatchUiState
+import com.indxff.user.vm.HomeAndMatchViewModel
 import com.indxff.user.vm.WalletUiState
 import com.indxff.user.vm.WalletViewModel
 import kotlinx.coroutines.launch
