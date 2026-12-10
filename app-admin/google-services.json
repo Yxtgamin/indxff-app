@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "400684186260-s59ku0tuqe5v83fkidvarq45k6lrum32.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.indxff.admin",
+            "certificate_hash": "25ef1f6671c6aede6bb4b53b2ba2876edd4ee4ea"
+          }
+        },
+        {
           "client_id": "400684186260-gbb2opkr1da8fgodctp4lktgnkk7bbpo.apps.googleusercontent.com",
           "client_type": 3
         }
