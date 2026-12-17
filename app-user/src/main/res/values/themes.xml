@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.IndxffUser" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">@color/ind_dark_navy</item>
-        <item name="android:navigationBarColor">@color/ind_dark_navy</item>
-    </style>
-</resources>
